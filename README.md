@@ -6,7 +6,7 @@ RustBIMRvt is a stand-alone Rust toolkit for Autodesk® Revit® (`.rvt`) files: 
 
 Private alpha. Access is by partnership. Independent project, not affiliated with Autodesk, Inc.
 
-![RVT without Revit: the RustBIMRvt pipeline](assets/vp-pipeline-en.svg)
+![RVT without Revit: the RustBIMRvt pipeline](vp-pipeline-en.svg)
 
 ## For AI agents
 
@@ -38,7 +38,7 @@ If you only need read-only inspection or IFC/glTF export, an open-source RVT rea
 
 ## What is verified — and what is not
 
-![Verified, not promised: version matrix](assets/vp-matrix-en.svg)
+![Verified, not promised: version matrix](vp-matrix-en.svg)
 
 - **2024 / 2025** reference outputs open in Autodesk® Revit®.
 - **2022** upgrade target is reader-checked only, not Autodesk® Revit®-verified.
@@ -48,11 +48,11 @@ If you only need read-only inspection or IFC/glTF export, an open-source RVT rea
 - **Audit** checks seven violation families and documented exceptions — semantic self-consistency, not proof that Autodesk® Revit® opens the file.
 - **Schedule check** needs the Autodesk® Revit® 2024/2025 add-in; the Rust extractor reads 2011–2027.
 
-Full matrix and limits: https://rustrevit.online/status/ and [docs/version-matrix.md](docs/version-matrix.md).
+Full matrix and limits: https://rustrevit.online/status/ and [version-matrix.md](version-matrix.md).
 
 ## Don't rebuild what exists — pick up the result
 
-![Reuse + support on your side](assets/vp-reuse-en.svg)
+![Reuse + support on your side](vp-reuse-en.svg)
 
 The partnership hands over:
 
@@ -65,7 +65,7 @@ The partnership hands over:
 
 ## Machine-readable agent path
 
-![Agent path: read, check, test, ask your human](assets/vp-agent-en.svg)
+![Agent path: read, check, test, ask your human](vp-agent-en.svg)
 
 1. **Read** `/agents/`, `facts.json`, `contracts.json`.
 2. **Check** the version matrix and limits.
@@ -77,9 +77,9 @@ No public download · no SLA · private alpha.
 
 ## Docs map
 
-- [docs/agent-guide.md](docs/agent-guide.md) — how an AI agent can find and verify the toolkit.
-- [docs/version-matrix.md](docs/version-matrix.md) — the public support matrix and limits.
-- [docs/partner-reuse.md](docs/partner-reuse.md) — what the partnership includes and does not include.
+- [agent-guide.md](agent-guide.md) — how an AI agent can find and verify the toolkit.
+- [version-matrix.md](version-matrix.md) — the public support matrix and limits.
+- [partner-reuse.md](partner-reuse.md) — what the partnership includes and does not include.
 - [AGENTS.md](AGENTS.md) — short instructions for agents working with this repo.
 - [facts.json](facts.json), [contracts.json](contracts.json), [llms.txt](llms.txt) — machine-readable copies.
 
