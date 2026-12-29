@@ -1,0 +1,167 @@
+{
+  "schema": "rustbimrvt.agent-contracts/1",
+  "last_checked": "2026-12-29",
+  "note": "High-level operation contracts for agents. Exact CLI flags and full report schemas are in the tool READMEs and in the partner context pack; this file is a machine-readable index.",
+  "common": {
+    "input": "a local .rvt file; nothing is uploaded",
+    "source_years": "2011-2027",
+    "write_targets": "2022/2024/2025 (2026/2027 target writing is refused)",
+    "report_schema_version": 1,
+    "deterministic_reports": true,
+    "no_silent_loss": true,
+    "acceptance": "our reader verification is not an Autodesk® Revit® acceptance test"
+  },
+  "operations": {
+    "read_audit": {
+      "command": "rvt-audit <file.rvt> [--json <report.json>]",
+      "purpose": "audit semantic self-consistency of the decoded model",
+      "outputs": [
+        "stdout summary",
+        "optional JSON report"
+      ],
+      "exit_codes": {
+        "0": "no unexplained violation (documented exceptions included)",
+        "1": "violations",
+        "2": "could not audit the file at all"
+      },
+      "report_contains": "seven violation families, documented exceptions, counts",
+      "limits": [
+        "/Formats/Latest, /RevitPreview4.0, /TransmissionData and /ProjectInformation are outside the audit",
+        "does not prove that Autodesk® Revit® opens the file"
+      ]
+    },
+    "export_properties": {
+      "command": "rvt-export properties <model.rvt> --out <dir> [--format csv|xlsx|both]",
+      "outputs": [
+        "<stem>_properties.csv",
+        "<stem>_properties.xlsx",
+        "<stem>_properties.json"
+      ],
+      "exit_codes": {
+        "0": "success",
+        "1": "invalid output or verification failure",
+        "2": "usage / I/O / decode error"
+      },
+      "report_contains": "17 columns; losses; verification (xlsx_verified, xml_well_formed, matches_expected for XLSX)",
+      "limits": [
+        "only visible geometry elements of the default 3D view",
+        "views, levels, grids and schedules are not listed",
+        "GLB/properties joint consistency is not implemented"
+      ]
+    },
+    "export_glb": {
+      "command": "rvt-export glb <model.rvt> --out <dir> [--lod full|obb|auto] [--max-elements N] [--triangle-budget N] [--manifest-elements]",
+      "outputs": [
+        "<stem>.glb",
+        "<stem>_manifest.json"
+      ],
+      "exit_codes": {
+        "0": "success",
+        "1": "invalid output or verification failure",
+        "2": "usage / I/O / decode error"
+      },
+      "report_contains": "view, LOD/budget, counts, losses, visibility_scope, output sha256; UVs are TEXCOORD_0; no textures",
+      "limits": [
+        "visibility scope does not evaluate worksets, crop regions, design options or per-view overrides",
+        "tessellation covers Plane, CylSurf and ConeSurf faces; others are skipped and counted",
+        "the GLB must stay below 4 GiB",
+        "the manifest does not run the structural check; use rvt-export check"
+      ]
+    },
+    "export_check": {
+      "command": "rvt-export check <file.glb>",
+      "exit_codes": {
+        "0": "valid structure",
+        "1": "invalid GLB",
+        "2": "usage / I/O / decode error"
+      },
+      "limits": [
+        "structural validity only; not geometric fidelity"
+      ]
+    },
+    "export_compare": {
+      "command": "rvt-export compare <a.glb> <b.glb> [--manifest-a <file>] [--manifest-b <file>] [--json <file>]",
+      "exit_codes": {
+        "0": "element-level equal",
+        "1": "element-level difference",
+        "2": "usage / I/O / decode error"
+      },
+      "report_schema": "rvt-export-compare/1",
+      "report_contains": "element-level differences keyed by Autodesk® Revit® id; manifest reconciliation (manifest_ok)",
+      "limits": [
+        "manifest reconciliation does not change the element-level verdict"
+      ]
+    },
+    "upgrade": {
+      "command": "rvt-upgrade --from <year> --to <year[,year...]> <input.rvt> <output.rvt|output-dir> [--report <file.md>] [--json <file>]",
+      "purpose": "re-emit the model streams in a target generation",
+      "outputs": [
+        "<output>.rvt",
+        "optional Markdown report",
+        "optional JSON report"
+      ],
+      "exit": "0 only when the tool's own reader verification passes; non-zero otherwise",
+      "targets": {
+        "tested": [
+          "2022",
+          "2024",
+          "2025"
+        ],
+        "note": "2022 is reader-checked only; 2024/2025 reference outputs open in Autodesk® Revit®; a target newer than 2025 is refused; sources 2011-2027 are accepted"
+      },
+      "report_contains": "per-stream/per-action totals, losses, verification, failure_identities; deterministic JSON",
+      "limits": [
+        "verification covers our reader, not Autodesk® Revit®",
+        "per-model results vary; test your model"
+      ]
+    },
+    "downgrade": {
+      "command": "rvt-downgrade --from <year> --to <year> <input.rvt> <output.rvt> [--report <file.json>] [--loss <file.json>]",
+      "purpose": "convert to an older generation and report every loss",
+      "outputs": [
+        "<output>.rvt",
+        "optional JSON loss report",
+        "optional rvt-loss/1 sidecar"
+      ],
+      "exit": "0 only after our reader verifies the written file; verification failure exits 1",
+      "statuses": [
+        "complete",
+        "completed-with-losses",
+        "verification-failed",
+        "refused"
+      ],
+      "report_contains": "counts, losses, loss_totals, failure_identities, verification; deterministic",
+      "limits": [
+        "target newer than 2025 is refused",
+        "2025->2022 is not verified",
+        "a same-generation request is a lossless pass-through when the input verifies"
+      ]
+    },
+    "schedule_extract": {
+      "command": "rvt-schedule-tool extract <model.rvt> <outdir> [--csv]",
+      "purpose": "extract schedule definitions and cached table data from the model",
+      "outputs": [
+        "<outdir>/report.json",
+        "raw schedule data",
+        "optional CSV"
+      ],
+      "limits": [
+        "the reader sees the stored schedule table cache, not a live evaluation",
+        "the Revit add-in is required for Autodesk® Revit®-generated tables on 2024/2025; formula text and conditional formatting are marked unavailable"
+      ]
+    },
+    "schedule_compare": {
+      "command": "rvt-schedule-tool compare <dirA> <dirB> <outdir>",
+      "purpose": "compare extracted schedule definitions and tables",
+      "outputs": [
+        "<outdir>/report.json",
+        "compare.tsv",
+        "diffs.tsv"
+      ],
+      "limits": [
+        "stale table caches are classified, not hidden",
+        "differences are compared by common field names; generation-specific differences are counted separately"
+      ]
+    }
+  }
+}

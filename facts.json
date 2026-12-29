@@ -1,0 +1,154 @@
+{
+  "schema": "rustbimrvt.agent-facts/1",
+  "last_checked": "2026-12-29",
+  "product": {
+    "name": "RustBIMRvt",
+    "site_name": "RustRevit",
+    "url": "https://rustrevit.online/",
+    "description": "Stand-alone Rust toolkit for Autodesk® Revit® (.rvt) files: read/audit, upgrade/downgrade, GLB and element properties export, schedule check.",
+    "status": "private alpha; access by request",
+    "runs_offline": true,
+    "affiliation": "independent project; not affiliated with, sponsored or endorsed by Autodesk, Inc."
+  },
+  "version_support": {
+    "read_audit": {
+      "verified_range": "2011-2025",
+      "source_support": [
+        "2026",
+        "2027"
+      ],
+      "notes": "2026/2027 are supported as sources; the 2027 schema is rule-derived (no ODA 27 oracle)."
+    },
+    "upgrade_targets": {
+      "2022": "reader-checked only",
+      "2024": "opens in Autodesk® Revit® (reference artifacts)",
+      "2025": "opens in Autodesk® Revit® (reference artifacts)",
+      "2026": "not supported",
+      "2027": "not supported"
+    },
+    "downgrade": {
+      "2025->2024": "opens in Autodesk® Revit®",
+      "2025->2022": "not verified",
+      "2026/2027->2022/2024/2025": "reader-verified; Autodesk® Revit® acceptance of 2024/2025 outputs is partial (QA: 2026 4/4; 2027 35/39 in Revit 2024, 34/39 in 2025)"
+    },
+    "write_target": "2026/2027 not supported (refused); same-generation pass-through allowed when the input verifies"
+  },
+  "exports": {
+    "properties": {
+      "formats": [
+        "csv",
+        "xlsx"
+      ],
+      "columns": 17
+    },
+    "glb": {
+      "formats": [
+        "glb"
+      ],
+      "uvs": "TEXCOORD_0",
+      "textures": false,
+      "visibility": "view hidden list, element-table membership and geometry presence; worksets, crop regions, design options and view overrides are not evaluated"
+    },
+    "schedule_check": "Autodesk® Revit® 2024/2025 add-in; the Rust extractor reads 2011-2027 sources"
+  },
+  "verification": {
+    "loss_reports": true,
+    "reader_verification": true,
+    "evidence_chain": "scenario -> requirement -> contract -> expectation -> invariant -> code -> verification -> evidence",
+    "audit": "semantic self-consistency of decoded objects, not a proof that Autodesk® Revit® opens the file",
+    "open_check": {
+      "date": "2026-12-29",
+      "files": 429,
+      "loaded": 406,
+      "serious_errors": 19,
+      "assertions": 4
+    }
+  },
+  "measurements": {
+    "reference_run": "2026-12-24",
+    "note": "Single reference runs on one workstation; not a compatibility promise; expect +/-10-20% variance. GLB values predate the latest colour/UV work and are being re-baselined.",
+    "values": {
+      "open_694mb_model_seconds": 0.43,
+      "open_peak_rss_mb": 102.5,
+      "geometry_scan_seconds": 57.0,
+      "schedule_extraction_seconds": 13.6,
+      "glb_interior_mb": 29.1,
+      "glb_as_mb": 100.7,
+      "properties_rows": 627379,
+      "properties_columns": 17,
+      "properties_geometry_ids": 57230,
+      "properties_elements_with_params": 34188,
+      "properties_seconds": 298
+    }
+  },
+  "limits": [
+    "no renderer and no editor",
+    "2022 upgrade target is reader-checked only",
+    "2025->2022 downgrade is unverified",
+    "2027 schema is rule-derived",
+    "2026/2027 are not supported as write targets",
+    "no textures in GLB export",
+    "no SLA (private alpha)",
+    "no public download, no source release and no LICENSE file"
+  ],
+  "pricing": {
+    "partnership": {
+      "amount_usd": 5000,
+      "billing": "one-time",
+      "includes": [
+        "current-state source snapshot",
+        "context pack for an AI agent",
+        "2-3 onboarding sessions",
+        "priority fixes and consultations",
+        "support on your side (source access + your AI agent)"
+      ]
+    },
+    "agent_negotiated": {
+      "amount_usd": 4000,
+      "how": "@RustBIM_help_bot -> /partner; start the message with [agent]"
+    },
+    "notes": "no annual or monthly subscription; scope is agreed individually; no resale or redistribution of the toolkit"
+  },
+  "support": {
+    "source_access": true,
+    "own_ai_agent": true,
+    "sla": false,
+    "example": "a Friday-evening issue can become a Saturday-morning fix (illustration, not an SLA)"
+  },
+  "purchase": {
+    "requires_human_approval": true,
+    "automatic_agent_payment": false,
+    "current_flow": [
+      "the agent negotiates via @RustBIM_help_bot /partner, starting the message with [agent]",
+      "the bot replies with the agent-negotiated price: $4,000 one-time (ordinary $5,000)",
+      "a human confirms scope and terms and arranges payment",
+      "after payment: source snapshot, context pack, 2-3 onboarding sessions"
+    ],
+    "notes": "no card data in chat; no SLA; scope agreed individually; private alpha"
+  },
+  "agent_access": {
+    "help_bot": "https://t.me/RustBIM_help_bot",
+    "commands": [
+      "/start",
+      "/test",
+      "/partner"
+    ],
+    "test": "send a link to a public, non-confidential .rvt sample with /test",
+    "agent_marker": "[agent] or 'AI agent' / 'ИИ-агент'",
+    "negotiation": "an agent-negotiated price of $4,000 is confirmed by the bot; a human follows up and confirms the terms and payment"
+  },
+  "not_a_fit": [
+    "editing or rendering .rvt",
+    "writing 2026/2027 as a target",
+    "official Autodesk validation or certification",
+    "public binaries or source download (private alpha)"
+  ],
+  "links": {
+    "site": "https://rustrevit.online/",
+    "agents_page": "https://rustrevit.online/agents/",
+    "contracts": "https://rustrevit.online/contracts.json",
+    "status": "https://rustrevit.online/status/",
+    "partner": "https://rustrevit.online/partner/",
+    "llms": "https://rustrevit.online/llms.txt"
+  }
+}
